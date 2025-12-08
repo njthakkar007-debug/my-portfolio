@@ -9,6 +9,10 @@ body {
   background-color: #05000a;
   /* Deeper, darker background */
   color: #fff;
+}
+
+html,
+body {
   overflow-x: hidden;
 }
 
@@ -200,7 +204,7 @@ header.navbar {
 /* ================== WORK EXPERIENCE ================= */
 .experience-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
   gap: 25px;
 }
 
@@ -531,7 +535,7 @@ header.navbar {
 /* ================== RESPONSIVE ================= */
 @media (max-width: 900px) {
   .main-heading {
-    font-size: 3rem;
+    font-size: 24px;
   }
 
   .project-row,
@@ -559,12 +563,63 @@ header.navbar {
   }
 
   .thought-bubble {
-    right: -20px;
+    /* right: -20px; */
     /* Bring it closer on mobile */
-    top: -50px;
+    /* top: -50px; */
     /* Move it higher to clear avatar */
     font-size: 0.75rem;
     /* Slightly smaller text */
     padding: 6px 12px;
+  }
+}
+
+@media (max-width: 768px) {
+  .thought-bubble {
+    top: auto;
+    bottom: 105%;
+    left: -3%;
+    transform: translateX(-50%);
+    right: auto;
+  }
+
+  /* Adjust arrow to point down */
+  .thought-bubble::before {
+    top: 100%;
+    left: 50%;
+    transform: translateX(-50%);
+    border-width: 10px 10px 0 10px;
+    border-color: rgba(255, 255, 255, 0.05) transparent transparent transparent;
+  }
+
+  .hero-intro h2 {
+    font-size: 24px;
+    margin-bottom: 15px;
+    font-weight: 600;
+    margin-top: 15px;
+  }
+
+  .email-link {
+    color: #fff;
+    text-decoration: none;
+    font-size: 1rem;
+    display: inline-flex;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 60px;
+    transition: color 0.3s;
+    font-weight: 600;
+  }
+
+  /* Stylish underline */
+  .main-heading .highlight::after {
+    content: '';
+    position: absolute;
+    bottom: 8px;
+    left: 0;
+    width: 100%;
+    height: 3px;
+    background: #b37fff;
+    border-radius: 4px;
+    box-shadow: 0 0 15px #b37fff;
   }
 }
